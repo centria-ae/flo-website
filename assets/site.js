@@ -17,6 +17,36 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('is-open'); mb.setAttribute('aria-expanded', 'false'); } });
 
   /* hero show floor */
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero reel: crossfade with a slow push-in, paused off-screen and in hidden tabs */
+  var reel = $('.hero-reel');
+  if (reel && !RM) {
+    var rs = $$('li', reel), ri = 0, rt = null, rvis = true;
+    var step = function () { rs[ri].classList.remove('on'); ri = (ri + 1) % rs.length; rs[ri].classList.add('on'); };
+    var run = function () { clearInterval(rt); if (rvis && !d.hidden) rt = setInterval(step, 4500); };
+    new IntersectionObserver(function (es) { rvis = es[0].isIntersecting; run(); }).observe(reel);
+    d.addEventListener('visibilitychange', run);
+  }
+
+  /* project sliders: native swipe/scroll-snap, arrows, dots, autoplay while visible */
+  $$('.slider').forEach(function (sl) {
+    var tr = $('.track', sl), ss = $$('.slide', sl), dots = $$('.dots button', sl), cur = 0, t = null, vis = false, hold = false;
+    var mark = function (i) { cur = i; dots.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); };
+    var go = function (i) { i = (i + ss.length) % ss.length; ss[i].scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest', inline: 'start' }); mark(i); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(ss.indexOf(e.target)); }); }, { root: tr, threshold: 0.6 });
+    ss.forEach(function (x) { io.observe(x); });
+    $('.prev', sl).addEventListener('click', function () { go(cur - 1); });
+    $('.next', sl).addEventListener('click', function () { go(cur + 1); });
+    dots.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+    var run = function () { clearInterval(t); if (!RM && vis && !hold && !d.hidden) t = setInterval(function () { go(cur + 1); }, 5000); };
+    new IntersectionObserver(function (es) { vis = es[0].intersectionRatio > 0.5; run(); }, { threshold: [0, 0.5, 1] }).observe(sl);
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { sl.addEventListener(ev, function () { hold = true; run(); }, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { sl.addEventListener(ev, function () { hold = false; run(); }); });
+    d.addEventListener('visibilitychange', run);
+    mark(0);
+  });
+
   var hc = $('#floor');
   if (hc && window.FloIso) { try { FloIso.showFloor(hc); } catch (e) { hc.remove(); } }
 
