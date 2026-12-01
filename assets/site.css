@@ -446,7 +446,7 @@ html[lang="ar"] .facts dt{letter-spacing:0}
 @media (max-width:900px){.cs-how-grid{grid-template-columns:1fr}}
 .journey{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
 .journey::before{content:"";position:absolute;top:22px;inset-inline:10%;height:2px;background:linear-gradient(90deg,#3C7E9C,#74B9B1,#E9A06F,#E07D54)}
-.journey li{position:relative;display:grid;gap:6px;justify-items:center;text-align:center;padding:0 6px}
+.journey li{position:relative;display:grid;gap:6px;align-content:start;justify-items:center;text-align:center;padding:0 6px}
 .journey .sn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--ink);font-weight:800;color:var(--ink);position:relative}
 .journey li:last-child .sn{background:var(--coral);border-color:var(--coral);color:#fff}
 .journey b{color:var(--ink);margin-top:6px}.journey span:not(.sn){color:var(--muted);font-size:.9rem}
@@ -480,3 +480,14 @@ html[dir="rtl"] .cs-quote{border-radius:14px 0 0 14px}
 .next-card img{grid-column:2;grid-row:1/span 3;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .cs-cta p{font:300 clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--display);margin:0 0 18px;color:var(--ink)}
 @media (max-width:900px){.cs-next .wrap{grid-template-columns:1fr}.next-card{grid-template-columns:1fr}.next-card img{grid-column:1;grid-row:auto}}
+
+/* v5 sweep fixes */
+.cs-grid .cfig:not(.draw):not(.wide) img{aspect-ratio:4/5;object-fit:cover}
+.cs-grid .cfig.wide:not(.draw) img{aspect-ratio:16/10;object-fit:cover}
+.cs-grid.g3 .cfig img,.cs-grid.g2 .cfig img,.cs-pair .cfig img{aspect-ratio:4/3;object-fit:cover}
+.cs-grid.g3 .cfig.draw img,.cs-grid.g2 .cfig.draw img{object-fit:contain}
+@media (max-width:900px){.facts div:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:760px){.cs-hero-media img{aspect-ratio:4/3}.cs-grid .cfig:not(.draw):not(.wide) img{aspect-ratio:4/3}}
+@media (max-width:860px){.ftr-grid>:first-child{grid-column:1/-1}}
+.sec.intro{padding-bottom:clamp(24px,3vw,48px)}
+.intro + .what{padding-top:clamp(40px,5vw,72px)}
